@@ -1,0 +1,35 @@
+<h1 class="titulo">Deputados</h1>
+
+<form class="form-busca" [formGroup]="formBusca" (ngSubmit)="buscar()">
+    <label for="siglaPartido">Buscar por partido (sigla)</label>
+    <input
+        id="siglaPartido"
+        type="text"
+        formControlName="siglaPartido"
+        placeholder="Ex: PT, PL, PSDB..." />
+
+    @if (formBusca.controls.siglaPartido.invalid && formBusca.controls.siglaPartido.touched) {
+        <div class="erro">
+            @if (formBusca.controls.siglaPartido.errors?.['required']) {
+                <span>O campo partido é obrigatório.</span>
+            }
+            @if (formBusca.controls.siglaPartido.errors?.['minlength']) {
+                <span>Informe pelo menos 2 caracteres.</span>
+            }
+        </div>
+    }
+
+    <button type="submit" [disabled]="formBusca.invalid">Buscar</button>
+</form>
+
+<div class="deputados">
+@for(dep of deputados(); track dep.id) {
+    <div class="card-deputado">
+        <p><img [src]="dep.urlFoto"></p>
+        <p>{{dep.nome}}</p>
+        <p>{{dep.siglaPartido}} - 
+            {{dep.siglaUf}}
+        </p>
+    </div>
+}
+</div>
